@@ -1,0 +1,100 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "description": "Connect to a Blustream SW-series HDMI switcher over its TCP control port.",
+        "data": {
+          "host": "[%key:common::config_flow::data::host%]",
+          "port": "[%key:common::config_flow::data::port%]"
+        },
+        "data_description": {
+          "host": "Hostname or IP address of the switcher, such as sw41ab-v3.local.",
+          "port": "TCP control port. 8000 unless changed in the Web-GUI; telnet on 23 also works."
+        }
+      },
+      "discovery_confirm": {
+        "description": "Set up {name} at {host}?"
+      },
+      "reconfigure": {
+        "data": {
+          "host": "[%key:common::config_flow::data::host%]",
+          "port": "[%key:common::config_flow::data::port%]"
+        },
+        "data_description": {
+          "host": "Hostname or IP address of the switcher.",
+          "port": "TCP control port."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "[%key:common::config_flow::error::cannot_connect%]",
+      "not_supported": "The device answered but is not a supported Blustream switcher.",
+      "unknown": "[%key:common::config_flow::error::unknown%]"
+    },
+    "abort": {
+      "already_configured": "[%key:common::config_flow::abort::already_configured_device%]",
+      "cannot_connect": "[%key:common::config_flow::error::cannot_connect%]",
+      "not_supported": "The device is not a supported Blustream switcher.",
+      "reconfigure_successful": "[%key:common::config_flow::abort::reconfigure_successful%]",
+      "wrong_device": "That address belongs to a different switcher."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "input_connected": { "name": "Input {input} connected" },
+      "output_connected": { "name": "Output connected" }
+    },
+    "button": {
+      "display_on": { "name": "Display on" },
+      "display_off": { "name": "Display off" }
+    },
+    "number": {
+      "standby_delay": { "name": "Auto standby delay" }
+    },
+    "select": {
+      "source": { "name": "Source" },
+      "priority_input": {
+        "name": "Priority input",
+        "state": { "none": "None" }
+      },
+      "fallback_input": {
+        "name": "Fallback input",
+        "state": { "none": "None" }
+      },
+      "edid": { "name": "Input {input} EDID" },
+      "trigger": {
+        "name": "Input {input} auto switch trigger",
+        "state": { "tmds": "TMDS video", "5v": "5V hot plug" }
+      }
+    },
+    "sensor": {
+      "input_resolution": { "name": "Input {input} signal" },
+      "output_resolution": { "name": "Output signal" },
+      "display": { "name": "Display" }
+    },
+    "switch": {
+      "power": { "name": "Power" },
+      "output": { "name": "HDMI output" },
+      "auto_switch": { "name": "Auto switching" },
+      "priority": { "name": "Priority switching" },
+      "fallback": { "name": "Fallback switching" },
+      "fast_switch": { "name": "Fast switching" },
+      "auto_standby": { "name": "Auto standby" },
+      "audio_breakout": { "name": "Audio breakout" },
+      "output_cec": { "name": "Output CEC" },
+      "front_panel_buttons": { "name": "Front panel buttons" },
+      "front_panel_ir": { "name": "Front panel IR" },
+      "input_enabled": { "name": "Input {input}" },
+      "input_cec": { "name": "Input {input} CEC" }
+    }
+  },
+  "exceptions": {
+    "communication_error": {
+      "message": "Error communicating with the switcher: {error}"
+    },
+    "command_failed": {
+      "message": "The switcher refused {command}: {error}"
+    }
+  }
+}

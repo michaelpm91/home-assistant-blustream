@@ -1,0 +1,17 @@
+{
+  "domain": "blustream",
+  "name": "Blustream",
+  "codeowners": ["@michaelpm91"],
+  "config_flow": true,
+  "dhcp": [
+    { "macaddress": "34D0B8*" },
+    { "registered_devices": true }
+  ],
+  "documentation": "https://github.com/michaelpm91/home-assistant-blustream",
+  "integration_type": "device",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/michaelpm91/home-assistant-blustream/issues",
+  "requirements": [],
+  "version": "0.1.0",
+  "zeroconf": [{ "type": "_http._tcp.local.", "name": "sw41ab*" }]
+}

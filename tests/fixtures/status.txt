@@ -1,0 +1,25 @@
+================================================================
+              SW41AB-V3
+              FW Version: V1.1.1
+
+Power      IR         Key        Switch     Baud       DiagPrint  VideoLog   Fastswitch Priority   Fallback   AutoStandby     StandbyTime    
+ON         ON         ON         Auto       57600      OFF        OFF        ON         OFF        OFF        OFF             180s
+
+InputPort  EdidIndex  Connected  InputEn    CEC        Trigger   
+01         Default_00 No         ON         OFF        TMDS Video
+02         Default_00 No         ON         OFF        TMDS Video
+03         Default_00 No         ON         OFF        TMDS Video
+04         Default_00 No         ON         OFF        TMDS Video
+
+Output     FromIn     Connected  OSP        CEC        AudioDecode
+1          1          No         SNK        OFF        ON        
+
+DHCP            IP              Gateway         SubnetMask     
+ON              010.000.001.059 010.000.001.001 255.255.255.000
+
+Telnet          Port8000        mDNS            mDNS Name      
+23              ON              ON              SW41AB-V3
+
+LAN MAC        
+34:D0:B8:11:B6:2E
+================================================================
